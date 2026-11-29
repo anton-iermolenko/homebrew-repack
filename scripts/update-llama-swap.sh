@@ -34,6 +34,9 @@ class $class < Formula
   license "MIT"
 
 EOF
+    if [[ $versioned == yes ]]; then
+      printf '  keg_only :versioned_formula\n\n'
+    fi
     for os in macos linux; do
       [[ $os == macos ]] && archive_os=darwin || archive_os=linux
       printf '  on_%s do\n' "$os"
@@ -47,9 +50,7 @@ EOF
       done
       printf '  end\n\n'
     done
-    if [[ $versioned == yes ]]; then
-      printf '  keg_only :versioned_formula\n\n'
-    else
+    if [[ $versioned != yes ]]; then
       printf '  conflicts_with "llama-swap", because: "both install the llama-swap executable"\n\n'
     fi
     cat <<'EOF'

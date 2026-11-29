@@ -4,6 +4,8 @@ class LlamaSwapLocalAT2772 < Formula
   version "277.2"
   license "MIT"
 
+  keg_only :versioned_formula
+
   on_macos do
     on_arm do
       url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.2/llama-swap_v277-local.2_darwin_arm64.tar.gz"
@@ -25,8 +27,6 @@ class LlamaSwapLocalAT2772 < Formula
       sha256 "dc2967bee1f21f8b17321e2d974f48e15068c5883eac696e97558203c14ea4a7"
     end
   end
-
-  keg_only :versioned_formula
 
   def install
     bin.install "llama-swap"

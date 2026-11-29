@@ -19,10 +19,11 @@ jobs:
         with:
           stable: true
       - name: Check formula style
-        run: brew style anton-iermolenko/repack/llama-swap-local anton-iermolenko/repack/llama-swap-local@277.2
+        run: brew style Formula/*.rb
       - name: Install and test the released build
         run: |
           brew install anton-iermolenko/repack/llama-swap-local
           brew test anton-iermolenko/repack/llama-swap-local
-          brew install anton-iermolenko/repack/llama-swap-local@277.2
-          brew test anton-iermolenko/repack/llama-swap-local@277.2
+          version=$(brew info --json=v2 anton-iermolenko/repack/llama-swap-local | jq -r '.formulae[0].versions.stable')
+          brew install "anton-iermolenko/repack/llama-swap-local@$version"
+          brew test "anton-iermolenko/repack/llama-swap-local@$version"
