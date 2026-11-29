@@ -35,10 +35,6 @@ class LlamaSwapLocalAT2772 < Formula
     (etc/"llama-swap-local").install "config.yaml"
   end
 
-  def post_install
-    (var/"log/llama-swap-local").mkpath
-  end
-
   service do
     run [opt_bin/"llama-swap", "-config", etc/"llama-swap-local/config.yaml", "-listen", "127.0.0.1:8080"]
     keep_alive true

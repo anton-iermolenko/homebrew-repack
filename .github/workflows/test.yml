@@ -19,8 +19,10 @@ jobs:
         with:
           stable: true
       - name: Check formula style
-        run: brew style anton-iermolenko/repack/llama-swap-local
+        run: brew style anton-iermolenko/repack/llama-swap-local anton-iermolenko/repack/llama-swap-local@277.2
       - name: Install and test the released build
         run: |
           brew install anton-iermolenko/repack/llama-swap-local
           brew test anton-iermolenko/repack/llama-swap-local
+          brew install anton-iermolenko/repack/llama-swap-local@277.2
+          brew test anton-iermolenko/repack/llama-swap-local@277.2
