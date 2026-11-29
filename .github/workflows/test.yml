@@ -1,0 +1,26 @@
+name: Homebrew package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Homebrew/actions/setup-homebrew@master
+      - name: Tap this checkout
+        run: brew tap anton-iermolenko/repack "$GITHUB_WORKSPACE"
+      - name: Check formula style
+        run: brew style anton-iermolenko/repack/llama-swap-local
+      - name: Install and test the released build
+        run: |
+          brew install anton-iermolenko/repack/llama-swap-local
+          brew test anton-iermolenko/repack/llama-swap-local

@@ -1,0 +1,70 @@
+# Homebrew repack
+
+Versioned packages for custom tool builds. `llama-swap-local` installs the
+`anton-iermolenko/llama-swap` fork, with upstream headers and server-specific
+passthrough merged on `local-main`.
+
+## Install
+
+```sh
+brew install anton-iermolenko/repack/llama-swap-local
+llama-swap -version
+```
+
+The formula supports Linux and macOS on Intel/AMD64 and ARM64. Release archives
+are built from a tagged commit, include the web UI and source reference, and
+are pinned by SHA-256. A formula is used because this is a command-line tool
+with Linux support; a macOS-only cask is unnecessary.
+
+The stock package also installs `llama-swap`. Unlink or uninstall that package
+before installing this one. For a custom service, set its executable to
+`$(brew --prefix llama-swap-local)/bin/llama-swap`.
+
+## Configuration and services
+
+The optional Homebrew service reads
+`$(brew --prefix)/etc/llama-swap-local/config.yaml` and listens on
+`127.0.0.1:8080`. Installation creates an empty model configuration if one does
+not exist. It never starts a service or loads a model automatically.
+
+```sh
+brew services start anton-iermolenko/repack/llama-swap-local
+```
+
+Set the service environment when using `${env.*}` credentials. The full
+upstream example is installed in the package's
+`share/llama-swap-local` directory.
+
+## Versions and upgrades
+
+The initial package version is `277.2`, built from fork tag `v277-local.2`.
+`277` tracks the upstream release series and `.2` is the custom revision.
+
+```sh
+brew pin llama-swap-local             # keep the installed revision
+brew unpin llama-swap-local
+brew update
+brew upgrade anton-iermolenko/repack/llama-swap-local
+```
+
+The tap also keeps a versioned, keg-only formula for each packaged release:
+
+```sh
+brew install anton-iermolenko/repack/llama-swap-local@277.2
+"$(brew --prefix llama-swap-local@277.2)/bin/llama-swap" -version
+```
+
+## Package a new release
+
+First tag the desired `local-main` commit in the source fork and run its
+`local-release` workflow. Wait for the release's four archives and
+`SHA256SUMS` to finish uploading. Then run:
+
+```sh
+./scripts/update-llama-swap.sh v277-local.3 277.3
+```
+
+The updater downloads the archives, verifies the release manifest, and writes
+both the current formula and a versioned formula with immutable hashes. Review
+and commit those files. Tap CI installs and tests the package on Linux and
+macOS. Older formula files and release tags remain available for rollback.
