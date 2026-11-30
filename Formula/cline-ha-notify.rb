@@ -11,7 +11,7 @@ class ClineHaNotify < Formula
     libexec.install "cline_ha_notify.py", "mistake-limit.js"
     (bin/"cline-ha-notify").write <<~SH
       #!/bin/sh
-      exec "#{Formula["python@3.14"].opt_bin}/python3.14" "#{opt_libexec}/cline_ha_notify.py" "$@"
+      exec "#{formula_opt_bin("python@3.14")}/python3.14" "#{opt_libexec}/cline_ha_notify.py" "$@"
     SH
     (bin/"cline-ha-notify").chmod 0755
     pkgshare.install "home-assistant-automation.example.yaml", "settings.example.json"

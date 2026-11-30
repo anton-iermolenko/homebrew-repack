@@ -13,8 +13,8 @@ class ClineSearxng < Formula
     pkgshare.install "searxng-search.js", "searxng.example.json", "source-provenance.json"
     (bin/"cline-searxng").write <<~SH
       #!/bin/sh
-      export PATH="#{Formula["anton-iermolenko/repack/cline-ai-local"].opt_bin}:$PATH"
-      exec "#{Formula["python@3.14"].opt_bin}/python3.14" "#{opt_libexec}/setup-searxng.py" "#{opt_share}/cline-searxng/searxng-search.js" "$@"
+      export PATH="#{formula_opt_bin("anton-iermolenko/repack/cline-ai-local")}:$PATH"
+      exec "#{formula_opt_bin("python@3.14")}/python3.14" "#{opt_libexec}/setup-searxng.py" "#{opt_share}/cline-searxng/searxng-search.js" "$@"
     SH
     (bin/"cline-searxng").chmod 0755
   end
