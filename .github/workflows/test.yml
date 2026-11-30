@@ -27,3 +27,8 @@ jobs:
           version=$(brew info --json=v2 anton-iermolenko/repack/llama-swap-local | jq -r '.formulae[0].versions.stable')
           brew install "anton-iermolenko/repack/llama-swap-local@$version"
           brew test "anton-iermolenko/repack/llama-swap-local@$version"
+      - name: Install and test the released Cline CLI
+        if: runner.os == 'Linux'
+        run: |
+          brew install anton-iermolenko/repack/cline-ai-local
+          brew test anton-iermolenko/repack/cline-ai-local

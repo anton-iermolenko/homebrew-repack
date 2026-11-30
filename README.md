@@ -1,10 +1,36 @@
 # Homebrew repack
 
-Versioned packages for custom tool builds. `llama-swap-local` installs the
+Versioned packages for custom tool builds.
+
+## Cline / AI Local CLI
+
+```sh
+brew install anton-iermolenko/repack/cline-ai-local
+cline --version
+```
+
+The formula installs the prebuilt Linux amd64 CLI from the fork's GitHub
+Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
+Homebrew. If the stock `cline` formula is linked, unlink it before installing
+this package. The matching VSIX is an independent download from the same
+release. [Cline / AI Local releases](https://github.com/anton-iermolenko/cline-ai-local/releases)
+
+```sh
+brew update
+brew upgrade anton-iermolenko/repack/cline-ai-local
+```
+
+For a new CLI release, verify the Linux archive against the published
+`SHA256SUMS` and update the formula's version, asset URL and SHA-256. Tap CI
+installs and tests the released archive on Linux.
+
+## llama-swap
+
+`llama-swap-local` installs the
 `anton-iermolenko/llama-swap` fork, with upstream headers and server-specific
 passthrough merged on `local-main`.
 
-## Install
+### Install
 
 ```sh
 brew install anton-iermolenko/repack/llama-swap-local
@@ -20,7 +46,7 @@ The stock package also installs `llama-swap`. Unlink or uninstall that package
 before installing this one. For a custom service, set its executable to
 `$(brew --prefix llama-swap-local)/bin/llama-swap`.
 
-## Configuration and services
+### Configuration and services
 
 The optional Homebrew service reads
 `$(brew --prefix)/etc/llama-swap-local/config.yaml` and listens on
@@ -35,7 +61,7 @@ Set the service environment when using `${env.*}` credentials. The full
 upstream example is installed in the package's
 `share/llama-swap-local` directory.
 
-## Versions and upgrades
+### Versions and upgrades
 
 The current package version is `277.4`, built from fork tag `v277-local.4`.
 `277` tracks the upstream release series and `.4` is the custom revision.
@@ -54,7 +80,7 @@ brew install anton-iermolenko/repack/llama-swap-local@277.4
 "$(brew --prefix llama-swap-local@277.4)/bin/llama-swap" -version
 ```
 
-## Package a new release
+### Package a new release
 
 First tag the desired `local-main` commit in the source fork and run its
 `local-release` workflow. Wait for the release's four archives and
