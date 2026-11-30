@@ -1,28 +1,28 @@
 class LlamaSwapLocal < Formula
   desc "Model lifecycle proxy with upstream headers and native server passthrough"
   homepage "https://github.com/anton-iermolenko/llama-swap"
-  version "277.3"
+  version "277.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.3/llama-swap_v277-local.3_darwin_arm64.tar.gz"
-      sha256 "0fcd77955803b7b9e6a29f977c52ce440e58876110062f64ab6a7e5229d03422"
+      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.4/llama-swap_v277-local.4_darwin_arm64.tar.gz"
+      sha256 "0bcc2c96024254c2248332c66cb98ec59f1cfaac94507ee555805da7a930ffce"
     end
     on_intel do
-      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.3/llama-swap_v277-local.3_darwin_amd64.tar.gz"
-      sha256 "9c54a1c7be5cd5a2da9a05440b54023d0cda86e62cda2da034e44e55982df4cd"
+      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.4/llama-swap_v277-local.4_darwin_amd64.tar.gz"
+      sha256 "57b6e0307506dc3bd2b9ad294bbf79ac75b7ddba6688711352107892a5ace23f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.3/llama-swap_v277-local.3_linux_arm64.tar.gz"
-      sha256 "393adf8d5fde89dc6fefeb2505b16995d02aaeeadbe39b46aa6dba199d5b9f0c"
+      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.4/llama-swap_v277-local.4_linux_arm64.tar.gz"
+      sha256 "579b46ecd98f41b38c1c7a72599913b1034ee7a864d05d5085b0ae245a772cb9"
     end
     on_intel do
-      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.3/llama-swap_v277-local.3_linux_amd64.tar.gz"
-      sha256 "1dde849fc84085a45ebd661f44407707b6842b5bd392e5030c4e371f12fb556c"
+      url "https://github.com/anton-iermolenko/llama-swap/releases/download/v277-local.4/llama-swap_v277-local.4_linux_amd64.tar.gz"
+      sha256 "50c8d73b7720401d537fb35d5c71fa00ac1e4874a3b43d00413b14f84ab9f802"
     end
   end
 
