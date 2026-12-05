@@ -1,9 +1,9 @@
 class ClineAiLocal < Formula
   desc "Cline coding agent fork for local models"
   homepage "https://github.com/anton-iermolenko/cline-ai-local"
-  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/fork/2026.12.1/cline-ai-local-2026.12.1-linux-amd64.tar.gz"
-  version "2026.12.1"
-  sha256 "3fa82a87aad05d4fd05853ecc18304f08610bd36764b4c6ce0828281d43ec793"
+  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/fork/2026.12.2/cline-ai-local-2026.12.2-linux-amd64.tar.gz"
+  version "2026.12.2"
+  sha256 "1ce182389a8f493ded8ce2b9dd5a00960e3d969da8512255ecad1563daaee259"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
