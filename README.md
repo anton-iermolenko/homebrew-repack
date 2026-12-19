@@ -29,6 +29,8 @@ installs and tests the released archive on Linux.
 `llama-swap-local` installs the
 `anton-iermolenko/llama-swap` fork, with upstream headers, server-specific
 passthrough and QEngine vision discovery merged on `local-main`.
+The current release includes API-key form sign-in and a default Activity filter
+that hides rows where both Prompt and Generated tokens are zero.
 
 ### Install
 
@@ -63,8 +65,8 @@ upstream example is installed in the package's
 
 ### Versions and upgrades
 
-The current package version is `280.2`, built from fork tag `v280-local.2`.
-`280` tracks the upstream release series and `.2` is the custom revision.
+The current package version is `284.1`, built from fork tag `v284-local.1`.
+`284` tracks the upstream release series and `.1` is the custom revision.
 
 ```sh
 brew pin llama-swap-local             # keep the installed revision
@@ -76,8 +78,8 @@ brew upgrade anton-iermolenko/repack/llama-swap-local
 The tap also keeps a versioned, keg-only formula for each packaged release:
 
 ```sh
-brew install anton-iermolenko/repack/llama-swap-local@280.2
-"$(brew --prefix llama-swap-local@280.2)/bin/llama-swap" -version
+brew install anton-iermolenko/repack/llama-swap-local@284.1
+"$(brew --prefix llama-swap-local@284.1)/bin/llama-swap" -version
 ```
 
 ### Package a new release
@@ -87,7 +89,7 @@ First tag the desired `local-main` commit in the source fork and run its
 `SHA256SUMS` to finish uploading. Then run:
 
 ```sh
-./scripts/update-llama-swap.sh v280-local.2 280.2
+./scripts/update-llama-swap.sh v284-local.1 284.1
 ```
 
 The updater downloads the archives, verifies the release manifest, and writes
