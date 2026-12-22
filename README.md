@@ -29,7 +29,7 @@ installs and tests the released archive on Linux.
 `cline-ai-local-rules` packages all seven supplements, including goal worker and
 coordinator cleanup. It works on macOS and Linux with either the CLI or VSIX;
 installing the CLI is not required. The default package pins the rules to
-`fork/2026.12.12`. This is a separate formula in the existing tap.
+`fork/2026.12.14`. This is a separate formula in the existing tap.
 
 ```sh
 brew install anton-iermolenko/repack/cline-ai-local-rules

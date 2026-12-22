@@ -1,8 +1,8 @@
 class ClineSearxng < Formula
   desc "SearXNG search provider for the Cline AI Local CLI"
   homepage "https://github.com/anton-iermolenko/cline-ai-local"
-  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/searxng/2026.11.2.2/cline-searxng-2026.11.2.2.tar.gz"
-  sha256 "fc04a2c4f136d5ece1d75ea9aa2dccd5d311ee1f7172344c55e120d4ef574293"
+  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/fork/2026.12.14/cline-searxng-2026.12.14.tar.gz"
+  sha256 "a8d17264ed734e97d80c97bed3ffb1aecdfb8fb575c30555236e1de965f0d869"
   license "Apache-2.0"
 
   depends_on "anton-iermolenko/repack/cline-ai-local"
