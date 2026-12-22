@@ -10,7 +10,7 @@ class ClineAiLocalRules < Formula
   depends_on "python@3.14"
 
   def install
-    libexec.install tap.path/"scripts/cline-ai-local-rules.py"
+    (libexec/"cline-ai-local-rules.py").write (tap.path/"scripts/cline-ai-local-rules.py").read
     source_revision = "fork/#{version}"
     source_revision = Utils.safe_popen_read("git", "rev-parse", "HEAD").strip if build.head?
     system formula_opt_bin("python@3.14")/"python3.14", libexec/"cline-ai-local-rules.py",
