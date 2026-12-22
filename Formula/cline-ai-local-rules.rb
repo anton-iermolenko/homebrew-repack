@@ -5,7 +5,7 @@ class ClineAiLocalRules < Formula
   version "2026.12.12"
   sha256 "1e69a223de070d17b2a8217bfe1653cb06df2a509cb46610bbbb5d96be1806b3"
   license "Apache-2.0"
-  head "https://github.com/anton-iermolenko/cline-ai-local.git", branch: "local-main", only_path: "bootstrap"
+  head "https://github.com/anton-iermolenko/cline-ai-local.git", branch: "local-main"
 
   depends_on "python@3.14"
 
