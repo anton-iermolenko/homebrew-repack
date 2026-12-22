@@ -24,6 +24,97 @@ For a new CLI release, verify the Linux archive against the published
 `SHA256SUMS` and update the formula's version, asset URL and SHA-256. Tap CI
 installs and tests the released archive on Linux.
 
+## Cline AI Local rules
+
+`cline-ai-local-rules` packages all seven supplements, including goal worker and
+coordinator cleanup. It works on macOS and Linux with either the CLI or VSIX;
+installing the CLI is not required. The default package pins the rules to
+`fork/2026.12.12`. This is a separate formula in the existing tap.
+
+```sh
+brew install anton-iermolenko/repack/cline-ai-local-rules
+cline-ai-local-rules install
+cline-ai-local-rules status
+```
+
+Activation creates seven managed links in `${CLINE_DIR:-$HOME/.cline}/rules`.
+It does not install README files or inject package metadata as instructions.
+The goal cleanup rule applies only to goal teams. Other rule files are left alone.
+Installing the Homebrew package itself does not change a user's active rules.
+
+If older copies or locally edited same-name files exist, the installer stops
+before changing any rules. Review the target, then use this to retain backups
+and replace those seven filenames:
+
+```sh
+cline-ai-local-rules install --dry-run --replace
+cline-ai-local-rules install --replace
+```
+
+Backup locations are printed in the result. Private receipts and backups live
+beside the rule directory, outside the instructions loaded by Cline. The tool
+never replaces a directory that occupies a rule filename.
+
+For latest Git rules instead of a release tag, install the HEAD channel:
+
+```sh
+brew install --HEAD anton-iermolenko/repack/cline-ai-local-rules
+cline-ai-local-rules install --replace
+```
+
+Use one package channel on each host. Stable upgrades follow formula updates;
+HEAD upgrades explicitly check `local-main`:
+
+```sh
+brew update
+brew upgrade anton-iermolenko/repack/cline-ai-local-rules
+# For an installation made with --HEAD:
+brew upgrade --fetch-HEAD anton-iermolenko/repack/cline-ai-local-rules
+```
+
+Managed links use Homebrew's stable `opt` path and follow package upgrades.
+Reload/restart Cline after changing or upgrading rules. This updates instructions;
+it does not update the CLI/VSIX or change provider settings.
+
+### Separate profiles and containers
+
+Run activation in each Cline execution environment, or select its exact rule
+folder. Status and uninstall accept the same target option:
+
+```sh
+cline-ai-local-rules install --target /path/to/profile/rules --replace
+cline-ai-local-rules status --target /path/to/profile/rules
+```
+
+Use `--copy` when the destination cannot access this host's Homebrew prefix.
+Copies update when activation is run again; unmodified managed copies update
+without replacement prompts, while local edits require `--replace` and backups.
+For example, stage the installed bundle and helper into a container, then apply
+copies as the user who runs Cline:
+
+```sh
+docker cp "$(brew --prefix cline-ai-local-rules)/share/cline-ai-local-rules/rules" CONTAINER:/tmp/cline-rule-bundle
+docker cp "$(brew --prefix cline-ai-local-rules)/libexec/cline-ai-local-rules.py" CONTAINER:/tmp/cline-rules.py
+docker exec --user coder CONTAINER python3 /tmp/cline-rules.py --bundle /tmp/cline-rule-bundle install --copy --replace
+```
+
+Remove the two staging paths after installation. Repeat after upgrading the
+package when that container needs the newer rules. Unrelated rules, settings,
+and saved chats are preserved.
+
+To remove managed activation before uninstalling the package:
+
+```sh
+cline-ai-local-rules uninstall
+brew uninstall cline-ai-local-rules
+```
+
+Uninstall preserves unrelated and locally modified rules and reports retained
+customizations. For a new tagged source release, maintainers update the stable
+formula with `python3 scripts/update-cline-rules.py YEAR.MONTH.RELEASE`, review
+its URL/version/checksum, then commit it. Linux/macOS CI tests stable and HEAD
+packages as well as installer upgrade and preservation behavior.
+
 ## llama-swap
 
 `llama-swap-local` installs the

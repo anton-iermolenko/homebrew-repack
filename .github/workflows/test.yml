@@ -18,6 +18,10 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
         with:
           stable: true
+      - name: Use the checked-out tap and test rule installation
+        run: |
+          brew tap anton-iermolenko/repack "$GITHUB_WORKSPACE"
+          python3 -B -m unittest discover -s tests -v
       - name: Check formula style
         run: brew style Formula/*.rb
       - name: Install and test the released build
@@ -32,3 +36,12 @@ jobs:
         run: |
           brew install anton-iermolenko/repack/cline-ai-local
           brew test anton-iermolenko/repack/cline-ai-local
+      - name: Install and test release-pinned Cline rules
+        run: |
+          brew install anton-iermolenko/repack/cline-ai-local-rules
+          brew test anton-iermolenko/repack/cline-ai-local-rules
+      - name: Install and test latest Git Cline rules
+        run: |
+          brew uninstall cline-ai-local-rules
+          brew install --HEAD anton-iermolenko/repack/cline-ai-local-rules
+          brew test anton-iermolenko/repack/cline-ai-local-rules
