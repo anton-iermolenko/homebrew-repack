@@ -3,7 +3,7 @@ class ClineAiLocalRules < Formula
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
   url "https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/2026.12.14.tar.gz"
   version "2026.12.14"
-  sha256 "7139b86a88d9ca3df996629a001fe887c33754e3478905771d5c20f2c5728f8a"
+  sha256 "a3d1df8cd5012979a83f593d77083c5def4b20d8b4ba95a674894df9575b291d"
   license "Apache-2.0"
   head "https://github.com/anton-iermolenko/klynt-ai-local.git", branch: "local-main"
 
