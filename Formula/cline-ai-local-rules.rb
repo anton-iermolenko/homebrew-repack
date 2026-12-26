@@ -1,11 +1,11 @@
 class ClineAiLocalRules < Formula
   desc "Portable operating rules for Cline AI Local, including goal team cleanup"
-  homepage "https://github.com/anton-iermolenko/cline-ai-local"
-  url "https://github.com/anton-iermolenko/cline-ai-local/archive/refs/tags/fork/2026.12.14.tar.gz"
+  homepage "https://github.com/anton-iermolenko/klynt-ai-local"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/2026.12.14.tar.gz"
   version "2026.12.14"
   sha256 "7139b86a88d9ca3df996629a001fe887c33754e3478905771d5c20f2c5728f8a"
   license "Apache-2.0"
-  head "https://github.com/anton-iermolenko/cline-ai-local.git", branch: "local-main"
+  head "https://github.com/anton-iermolenko/klynt-ai-local.git", branch: "local-main"
 
   depends_on "python@3.14"
 

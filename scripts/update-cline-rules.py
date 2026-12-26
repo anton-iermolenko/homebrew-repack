@@ -13,7 +13,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[1-9]\d{3}\.(?:[1-9]|1[0-2])\.[1-9]\d*", args.version):
         parser.error("Expected year.month.release")
-    url = f"https://github.com/anton-iermolenko/cline-ai-local/archive/refs/tags/fork/{args.version}.tar.gz"
+    url = f"https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/{args.version}.tar.gz"
     digest = hashlib.sha256()
     with urllib.request.urlopen(url, timeout=60) as response:
         for block in iter(lambda: response.read(1024 * 1024), b""):

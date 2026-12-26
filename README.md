@@ -2,22 +2,22 @@
 
 Versioned packages for custom tool builds.
 
-## Cline / AI Local CLI
+## Klynt CLI
 
 ```sh
-brew install anton-iermolenko/repack/cline-ai-local
-cline --version
+brew install anton-iermolenko/repack/klynt
+klynt --version
 ```
 
-The formula installs the prebuilt Linux amd64 CLI from the fork's GitHub
-Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
-Homebrew. If the stock `cline` formula is linked, unlink it before installing
-this package. The matching VSIX is an independent download from the same
-release. [Cline / AI Local releases](https://github.com/anton-iermolenko/cline-ai-local/releases)
+The formula installs the prebuilt Linux amd64 `klynt` CLI from the Klynt
+GitHub Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
+Homebrew. The old `cline-ai-local` formula has been removed. The matching VSIX
+is an independent download from the same release.
+[Klynt releases](https://github.com/anton-iermolenko/klynt-ai-local/releases)
 
 ```sh
 brew update
-brew upgrade anton-iermolenko/repack/cline-ai-local
+brew upgrade anton-iermolenko/repack/klynt
 ```
 
 For a new CLI release, verify the Linux archive against the published

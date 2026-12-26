@@ -1,11 +1,11 @@
 class ClineSearxng < Formula
   desc "SearXNG search provider for the Cline AI Local CLI"
-  homepage "https://github.com/anton-iermolenko/cline-ai-local"
-  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/fork/2026.12.14/cline-searxng-2026.12.14.tar.gz"
-  sha256 "a8d17264ed734e97d80c97bed3ffb1aecdfb8fb575c30555236e1de965f0d869"
+  homepage "https://github.com/anton-iermolenko/klynt-ai-local"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.20/klynt-searxng-2026.12.20.tar.gz"
+  sha256 "857d9f3baaa308258b1896cfbf2460363c9773a212292e7c4b5b919d350dc4cc"
   license "Apache-2.0"
 
-  depends_on "anton-iermolenko/repack/cline-ai-local"
+  depends_on "anton-iermolenko/repack/klynt"
   depends_on "python@3.14"
 
   def install
@@ -13,7 +13,7 @@ class ClineSearxng < Formula
     pkgshare.install "searxng-search.js", "searxng.example.json", "source-provenance.json"
     (bin/"cline-searxng").write <<~SH
       #!/bin/sh
-      export PATH="#{formula_opt_bin("anton-iermolenko/repack/cline-ai-local")}:$PATH"
+      export PATH="#{formula_opt_bin("anton-iermolenko/repack/klynt")}:$PATH"
       exec "#{formula_opt_bin("python@3.14")}/python3.14" "#{opt_libexec}/setup-searxng.py" "#{opt_share}/cline-searxng/searxng-search.js" "$@"
     SH
     (bin/"cline-searxng").chmod 0755
