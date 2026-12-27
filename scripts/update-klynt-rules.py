@@ -20,7 +20,7 @@ def main():
             digest.update(block)
     path = Path(__file__).resolve().parents[1] / "Formula/klynt-ai-local-rules.rb"
     text = path.read_text(encoding="utf-8")
-    for key, value in (("url", url), ("version", args.version), ("sha256", digest.hexdigest())):
+    for key, value in (("url", url), ("sha256", digest.hexdigest())):
         text, count = re.subn(rf'^  {key} "[^"\n]+"$', f'  {key} "{value}"', text, count=1, flags=re.MULTILINE)
         if count != 1:
             raise SystemExit(f"Could not find stable {key} in formula; no changes written")

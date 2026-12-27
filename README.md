@@ -124,7 +124,7 @@ brew uninstall klynt-ai-local-rules
 Uninstall preserves unrelated and locally modified rules and reports retained
 customizations. For a new tagged source release, maintainers update the stable
 formula with `python3 scripts/update-klynt-rules.py YEAR.MONTH.RELEASE`, review
-its URL/version/checksum, then commit it. Linux/macOS CI tests stable and HEAD
+its URL/checksum (the version is parsed from the URL), then commit it. Linux/macOS CI tests stable and HEAD
 packages as well as installer upgrade and preservation behavior.
 
 ## Klynt SearXNG plugin

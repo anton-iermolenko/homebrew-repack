@@ -1,9 +1,9 @@
 class Klynt < Formula
   desc "Local-first coding agent for the CLI and VS Code"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.30/klynt-ai-local-2026.12.30-linux-amd64.tar.gz"
-  version "2026.12.30"
-  sha256 "37ad66a033b80a07658e7966fbc74ede5810e38498694b7069d6c2cd07f41cb6"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.31/klynt-ai-local-2026.12.31-linux-amd64.tar.gz"
+  version "2026.12.31"
+  sha256 "c9ce86a1f58675d4bfa3f2beee14d1484e042c2ed69c32926ce15f1a222d9f75"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
