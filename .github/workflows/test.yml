@@ -8,11 +8,9 @@ permissions:
   contents: read
 jobs:
   install:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+    name: install (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
@@ -31,12 +29,10 @@ jobs:
           brew install "anton-iermolenko/repack/llama-swap-local@$version"
           brew test "anton-iermolenko/repack/llama-swap-local@$version"
       - name: Install and test the released Klynt CLI
-        if: runner.os == 'Linux'
         run: |
           brew install anton-iermolenko/repack/klynt
           brew test anton-iermolenko/repack/klynt
       - name: Install and test the released Klynt legacy CLI
-        if: runner.os == 'Linux'
         run: |
           brew install anton-iermolenko/repack/klynt-legacy
           brew test anton-iermolenko/repack/klynt-legacy
@@ -54,7 +50,6 @@ jobs:
           brew install anton-iermolenko/repack/klynt-ha-notify
           brew test anton-iermolenko/repack/klynt-ha-notify
       - name: Install and test the released Klynt SearXNG plugin
-        if: runner.os == 'Linux'
         run: |
           brew install anton-iermolenko/repack/klynt-searxng
           brew test anton-iermolenko/repack/klynt-searxng

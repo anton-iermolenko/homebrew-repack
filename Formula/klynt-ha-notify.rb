@@ -1,7 +1,7 @@
 class KlyntHaNotify < Formula
   desc "Send Klynt CLI notifications to Home Assistant"
-  homepage "https://github.com/anton-iermolenko/cline-ha-notify"
-  url "https://github.com/anton-iermolenko/cline-ha-notify/releases/download/v0.2.0/cline-ha-notify-0.2.0.tar.gz"
+  homepage "https://github.com/anton-iermolenko/klynt-ha-notify"
+  url "https://github.com/anton-iermolenko/klynt-ha-notify/releases/download/v0.2.0/cline-ha-notify-0.2.0.tar.gz"
   sha256 "9a26251870ac13371bf171267f175e2ddbcd49e423fac5ea598622f3698ee0eb"
   license "Apache-2.0"
 

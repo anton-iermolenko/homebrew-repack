@@ -146,12 +146,22 @@ config before searching; the installer prints the expected path.
 ## Klynt Home Assistant notifications
 
 `klynt-ha-notify` installs the `klynt-ha-notify` wrapper from the upstream
-`anton-iermolenko/cline-ha-notify` v0.2.0 release. It sends agent notifications
-to a Home Assistant webhook.
+`anton-iermolenko/klynt-ha-notify` v0.2.0 release (renamed from
+`anton-iermolenko/cline-ha-notify`; old GitHub URLs redirect). It sends agent
+notifications to a Home Assistant webhook.
 
 ```sh
 brew install anton-iermolenko/repack/klynt-ha-notify
 ```
+
+## CI
+
+The `Homebrew package` workflow runs the required Linux (`ubuntu-24.04`)
+formula installs and tests. macOS is advisory and best-effort: the separate
+`Homebrew package (macOS advisory)` workflow runs its tests when a `macos-15`
+runner is available, and a watchdog cancels the advisory run if the macOS job is
+still queued without a runner after 15 minutes. A macOS failure or cancellation
+does not gate the Linux workflow.
 
 ## Renamed formulas
 
@@ -244,5 +254,6 @@ First tag the desired `local-main` commit in the source fork and run its
 
 The updater downloads the archives, verifies the release manifest, and writes
 both the current formula and a versioned formula with immutable hashes. Review
-and commit those files. Tap CI installs and tests the package on Linux and
-macOS. Older formula files and release tags remain available for rollback.
+and commit those files. Tap CI installs and tests the package on Linux
+(required) and macOS (best-effort advisory). Older formula files and release
+tags remain available for rollback.

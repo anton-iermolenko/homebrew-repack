@@ -1,0 +1,102 @@
+name: Homebrew package (macOS advisory)
+
+# macOS is best-effort and never gates the Linux "Homebrew package" workflow.
+# A queued macOS job that receives no runner within 15 minutes is cancelled by
+# the watchdog job, mirroring the hosted macOS queue limit used by klynt-ai-local.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos_runner_label:
+        description: Runner label for the advisory macOS job (default macos-15; use a nonexistent label to exercise the 15-minute queue watchdog)
+        required: false
+        default: macos-15
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS install and tests (advisory)
+    runs-on: ${{ inputs.macos_runner_label || 'macos-15' }}
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+        with:
+          stable: true
+      - name: Test isolated rule installation
+        run: |
+          python3 -B -m unittest discover -s tests -v
+      - name: Check formula style
+        run: brew style Formula/*.rb
+      - name: Install and test the released llama-swap build
+        run: |
+          brew install anton-iermolenko/repack/llama-swap-local
+          brew test anton-iermolenko/repack/llama-swap-local
+          version=$(brew info --json=v2 anton-iermolenko/repack/llama-swap-local | jq -r '.formulae[0].versions.stable')
+          brew install "anton-iermolenko/repack/llama-swap-local@$version"
+          brew test "anton-iermolenko/repack/llama-swap-local@$version"
+      - name: Install and test release-pinned Klynt rules
+        run: |
+          brew install anton-iermolenko/repack/klynt-ai-local-rules
+          brew test anton-iermolenko/repack/klynt-ai-local-rules
+      - name: Install and test latest Git Klynt rules
+        run: |
+          brew uninstall klynt-ai-local-rules
+          brew install --HEAD anton-iermolenko/repack/klynt-ai-local-rules
+          brew test anton-iermolenko/repack/klynt-ai-local-rules
+      - name: Install and test Klynt Home Assistant notifications
+        run: |
+          brew install anton-iermolenko/repack/klynt-ha-notify
+          brew test anton-iermolenko/repack/klynt-ha-notify
+
+  watchdog:
+    name: macOS queue watchdog
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Cancel advisory run if macOS stays queued for 15 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+          JOB_NAME: macOS install and tests (advisory)
+        run: |
+          set -euo pipefail
+          deadline=""
+          while true; do
+            job=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+              | jq -r --arg name "$JOB_NAME" '[.jobs[] | select(.name == $name)] | first | [(.status // ""), (.conclusion // ""), (.created_at // "")] | @tsv' || true)
+            IFS=$'\t' read -r status conclusion created <<< "$job"
+            echo "macOS advisory job status=${status:-unknown} conclusion=${conclusion:-none} created=${created:-unknown}"
+            if [ -n "$status" ] && [ "$status" != "queued" ] && [ "$status" != "waiting" ] && [ "$status" != "pending" ]; then
+              echo "macOS advisory job is no longer queued; watchdog exiting."
+              exit 0
+            fi
+            if [ -n "$created" ]; then
+              now_epoch=$(date -u +%s)
+              if [ -z "$deadline" ]; then
+                deadline=$(( $(date -u -d "$created" +%s) + 15 * 60 ))
+                if [ "$deadline" -le "$now_epoch" ]; then
+                  deadline=$((now_epoch + 1))
+                fi
+              fi
+              if [ "$now_epoch" -ge "$deadline" ]; then
+                echo "macOS advisory job still queued after 15 minutes; cancelling advisory run $RUN_ID."
+                if ! gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/cancel" >/dev/null; then
+                  echo "::warning::Cancel request failed; GitHub's hosted macOS 15-minute queue timeout will clear the job."
+                fi
+                exit 0
+              fi
+            fi
+            sleep 20
+          done
