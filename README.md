@@ -11,7 +11,7 @@ klynt --version
 
 The formula installs the prebuilt Linux amd64 `klynt` CLI from the Klynt
 GitHub Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
-Homebrew. The old `cline-ai-local` formula has been removed. The matching VSIX
+Homebrew. The legacy `cline-ai-local` formula is available for the 2026.12.19 hotfix line. The matching VSIX
 is an independent download from the same release.
 [Klynt releases](https://github.com/anton-iermolenko/klynt-ai-local/releases)
 
@@ -23,6 +23,17 @@ brew upgrade anton-iermolenko/repack/klynt
 For a new CLI release, verify the Linux archive against the published
 `SHA256SUMS` and update the formula's version, asset URL and SHA-256. Tap CI
 installs and tests the released archive on Linux.
+
+## Cline AI Local hotfix CLI
+
+```sh
+brew update
+brew upgrade anton-iermolenko/repack/cline-ai-local
+```
+
+The `cline-ai-local` formula installs the 2026.12.28 hotfix built from the
+2026.12.19 line, which restores `wait_for_process` for goal-team role sessions.
+It keeps the `cline` executable and conflicts with the stock `cline` formula.
 
 ## Cline AI Local rules
 

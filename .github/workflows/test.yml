@@ -35,6 +35,11 @@ jobs:
         run: |
           brew install anton-iermolenko/repack/klynt
           brew test anton-iermolenko/repack/klynt
+      - name: Install and test the released Cline AI Local hotfix CLI
+        if: runner.os == 'Linux'
+        run: |
+          brew install anton-iermolenko/repack/cline-ai-local
+          brew test anton-iermolenko/repack/cline-ai-local
       - name: Install and test release-pinned Cline rules
         run: |
           brew install anton-iermolenko/repack/cline-ai-local-rules
