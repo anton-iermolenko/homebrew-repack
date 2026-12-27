@@ -75,8 +75,8 @@ jobs:
           deadline=""
           while true; do
             job=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
-              | jq -r --arg name "$JOB_NAME" '[.jobs[] | select(.name == $name)] | first | [(.status // ""), (.conclusion // ""), (.created_at // "")] | @tsv' || true)
-            IFS=$'\t' read -r status conclusion created <<< "$job"
+              | jq -r --arg name "$JOB_NAME" '[.jobs[] | select(.name == $name)] | first | [(.status // ""), (.conclusion // ""), (.created_at // "")] | join("|")' || true)
+            IFS='|' read -r status conclusion created <<< "$job"
             echo "macOS advisory job status=${status:-unknown} conclusion=${conclusion:-none} created=${created:-unknown}"
             if [ -n "$status" ] && [ "$status" != "queued" ] && [ "$status" != "waiting" ] && [ "$status" != "pending" ]; then
               echo "macOS advisory job is no longer queued; watchdog exiting."
@@ -97,6 +97,13 @@ jobs:
                 fi
                 exit 0
               fi
+              remaining=$((deadline - now_epoch))
+              if [ "$remaining" -gt 20 ]; then
+                sleep 20
+              elif [ "$remaining" -gt 0 ]; then
+                sleep "$remaining"
+              fi
+            else
+              sleep 20
             fi
-            sleep 20
           done
