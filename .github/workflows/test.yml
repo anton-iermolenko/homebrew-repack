@@ -35,17 +35,26 @@ jobs:
         run: |
           brew install anton-iermolenko/repack/klynt
           brew test anton-iermolenko/repack/klynt
-      - name: Install and test the released Cline AI Local hotfix CLI
+      - name: Install and test the released Klynt legacy CLI
         if: runner.os == 'Linux'
         run: |
-          brew install anton-iermolenko/repack/cline-ai-local
-          brew test anton-iermolenko/repack/cline-ai-local
-      - name: Install and test release-pinned Cline rules
+          brew install anton-iermolenko/repack/klynt-legacy
+          brew test anton-iermolenko/repack/klynt-legacy
+      - name: Install and test release-pinned Klynt rules
         run: |
-          brew install anton-iermolenko/repack/cline-ai-local-rules
-          brew test anton-iermolenko/repack/cline-ai-local-rules
-      - name: Install and test latest Git Cline rules
+          brew install anton-iermolenko/repack/klynt-ai-local-rules
+          brew test anton-iermolenko/repack/klynt-ai-local-rules
+      - name: Install and test latest Git Klynt rules
         run: |
-          brew uninstall cline-ai-local-rules
-          brew install --HEAD anton-iermolenko/repack/cline-ai-local-rules
-          brew test anton-iermolenko/repack/cline-ai-local-rules
+          brew uninstall klynt-ai-local-rules
+          brew install --HEAD anton-iermolenko/repack/klynt-ai-local-rules
+          brew test anton-iermolenko/repack/klynt-ai-local-rules
+      - name: Install and test Klynt Home Assistant notifications
+        run: |
+          brew install anton-iermolenko/repack/klynt-ha-notify
+          brew test anton-iermolenko/repack/klynt-ha-notify
+      - name: Install and test the released Klynt SearXNG plugin
+        if: runner.os == 'Linux'
+        run: |
+          brew install anton-iermolenko/repack/klynt-searxng
+          brew test anton-iermolenko/repack/klynt-searxng

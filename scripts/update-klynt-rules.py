@@ -18,7 +18,7 @@ def main():
     with urllib.request.urlopen(url, timeout=60) as response:
         for block in iter(lambda: response.read(1024 * 1024), b""):
             digest.update(block)
-    path = Path(__file__).resolve().parents[1] / "Formula/cline-ai-local-rules.rb"
+    path = Path(__file__).resolve().parents[1] / "Formula/klynt-ai-local-rules.rb"
     text = path.read_text(encoding="utf-8")
     for key, value in (("url", url), ("version", args.version), ("sha256", digest.hexdigest())):
         text, count = re.subn(rf'^  {key} "[^"\n]+"$', f'  {key} "{value}"', text, count=1, flags=re.MULTILINE)

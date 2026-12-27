@@ -11,7 +11,8 @@ klynt --version
 
 The formula installs the prebuilt Linux amd64 `klynt` CLI from the Klynt
 GitHub Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
-Homebrew. The legacy `cline-ai-local` formula is available for the 2026.12.19 hotfix line. The matching VSIX
+Homebrew. The `klynt-legacy` formula preserves the 2026.12.28 hotfix line for
+users who still need the `cline` executable; the canonical CLI is `klynt`. The matching VSIX
 is an independent download from the same release.
 [Klynt releases](https://github.com/anton-iermolenko/klynt-ai-local/releases)
 
@@ -24,28 +25,28 @@ For a new CLI release, verify the Linux archive against the published
 `SHA256SUMS` and update the formula's version, asset URL and SHA-256. Tap CI
 installs and tests the released archive on Linux.
 
-## Cline AI Local hotfix CLI
+## Klynt legacy CLI
 
 ```sh
-brew update
-brew upgrade anton-iermolenko/repack/cline-ai-local
+brew install anton-iermolenko/repack/klynt-legacy
+brew upgrade anton-iermolenko/repack/klynt-legacy
 ```
 
-The `cline-ai-local` formula installs the 2026.12.28 hotfix built from the
+The `klynt-legacy` formula installs the 2026.12.28 hotfix built from the
 2026.12.19 line, which restores `wait_for_process` for goal-team role sessions.
 It keeps the `cline` executable and conflicts with the stock `cline` formula.
 
-## Cline AI Local rules
+## Klynt rules
 
-`cline-ai-local-rules` packages all seven supplements, including goal worker and
+`klynt-ai-local-rules` packages all seven supplements, including goal worker and
 coordinator cleanup. It works on macOS and Linux with either the CLI or VSIX;
 installing the CLI is not required. The default package pins the rules to
-`fork/2026.12.14`. This is a separate formula in the existing tap.
+`fork/2026.12.31`. This is a separate formula in the existing tap.
 
 ```sh
-brew install anton-iermolenko/repack/cline-ai-local-rules
-cline-ai-local-rules install
-cline-ai-local-rules status
+brew install anton-iermolenko/repack/klynt-ai-local-rules
+klynt-ai-local-rules install
+klynt-ai-local-rules status
 ```
 
 Activation creates seven managed links in `${CLINE_DIR:-$HOME/.cline}/rules`.
@@ -58,19 +59,19 @@ before changing any rules. Review the target, then use this to retain backups
 and replace those seven filenames:
 
 ```sh
-cline-ai-local-rules install --dry-run --replace
-cline-ai-local-rules install --replace
+klynt-ai-local-rules install --dry-run --replace
+klynt-ai-local-rules install --replace
 ```
 
 Backup locations are printed in the result. Private receipts and backups live
-beside the rule directory, outside the instructions loaded by Cline. The tool
+beside the rule directory, outside the instructions loaded by Klynt. The tool
 never replaces a directory that occupies a rule filename.
 
 For latest Git rules instead of a release tag, install the HEAD channel:
 
 ```sh
-brew install --HEAD anton-iermolenko/repack/cline-ai-local-rules
-cline-ai-local-rules install --replace
+brew install --HEAD anton-iermolenko/repack/klynt-ai-local-rules
+klynt-ai-local-rules install --replace
 ```
 
 Use one package channel on each host. Stable upgrades follow formula updates;
@@ -78,35 +79,35 @@ HEAD upgrades explicitly check `local-main`:
 
 ```sh
 brew update
-brew upgrade anton-iermolenko/repack/cline-ai-local-rules
+brew upgrade anton-iermolenko/repack/klynt-ai-local-rules
 # For an installation made with --HEAD:
-brew upgrade --fetch-HEAD anton-iermolenko/repack/cline-ai-local-rules
+brew upgrade --fetch-HEAD anton-iermolenko/repack/klynt-ai-local-rules
 ```
 
 Managed links use Homebrew's stable `opt` path and follow package upgrades.
-Reload/restart Cline after changing or upgrading rules. This updates instructions;
+Reload/restart Klynt after changing or upgrading rules. This updates instructions;
 it does not update the CLI/VSIX or change provider settings.
 
 ### Separate profiles and containers
 
-Run activation in each Cline execution environment, or select its exact rule
+Run activation in each Klynt execution environment, or select its exact rule
 folder. Status and uninstall accept the same target option:
 
 ```sh
-cline-ai-local-rules install --target /path/to/profile/rules --replace
-cline-ai-local-rules status --target /path/to/profile/rules
+klynt-ai-local-rules install --target /path/to/profile/rules --replace
+klynt-ai-local-rules status --target /path/to/profile/rules
 ```
 
 Use `--copy` when the destination cannot access this host's Homebrew prefix.
 Copies update when activation is run again; unmodified managed copies update
 without replacement prompts, while local edits require `--replace` and backups.
 For example, stage the installed bundle and helper into a container, then apply
-copies as the user who runs Cline:
+copies as the user who runs Klynt:
 
 ```sh
-docker cp "$(brew --prefix cline-ai-local-rules)/share/cline-ai-local-rules/rules" CONTAINER:/tmp/cline-rule-bundle
-docker cp "$(brew --prefix cline-ai-local-rules)/libexec/cline-ai-local-rules.py" CONTAINER:/tmp/cline-rules.py
-docker exec --user coder CONTAINER python3 /tmp/cline-rules.py --bundle /tmp/cline-rule-bundle install --copy --replace
+docker cp "$(brew --prefix klynt-ai-local-rules)/share/klynt-ai-local-rules/rules" CONTAINER:/tmp/klynt-rule-bundle
+docker cp "$(brew --prefix klynt-ai-local-rules)/libexec/klynt-ai-local-rules.py" CONTAINER:/tmp/klynt-rules.py
+docker exec --user coder CONTAINER python3 /tmp/klynt-rules.py --bundle /tmp/klynt-rule-bundle install --copy --replace
 ```
 
 Remove the two staging paths after installation. Repeat after upgrading the
@@ -116,15 +117,58 @@ and saved chats are preserved.
 To remove managed activation before uninstalling the package:
 
 ```sh
-cline-ai-local-rules uninstall
-brew uninstall cline-ai-local-rules
+klynt-ai-local-rules uninstall
+brew uninstall klynt-ai-local-rules
 ```
 
 Uninstall preserves unrelated and locally modified rules and reports retained
 customizations. For a new tagged source release, maintainers update the stable
-formula with `python3 scripts/update-cline-rules.py YEAR.MONTH.RELEASE`, review
+formula with `python3 scripts/update-klynt-rules.py YEAR.MONTH.RELEASE`, review
 its URL/version/checksum, then commit it. Linux/macOS CI tests stable and HEAD
 packages as well as installer upgrade and preservation behavior.
+
+## Klynt SearXNG plugin
+
+`klynt-searxng` installs the optional standalone SearXNG plugin and its
+`klynt-searxng` installer. It depends on the `klynt` formula and is built from
+the standalone `searxng/2026.12.31.1` GitHub release, separate from Klynt CLI
+assets.
+
+```sh
+brew install anton-iermolenko/repack/klynt-searxng
+klynt-searxng install-plugin
+```
+
+`install-plugin` writes the plugin into a Klynt plugin directory and selects
+SearXNG as the web-search provider. Configure a SearXNG `baseUrl` in the plugin
+config before searching; the installer prints the expected path.
+
+## Klynt Home Assistant notifications
+
+`klynt-ha-notify` installs the `klynt-ha-notify` wrapper from the upstream
+`anton-iermolenko/cline-ha-notify` v0.2.0 release. It sends agent notifications
+to a Home Assistant webhook.
+
+```sh
+brew install anton-iermolenko/repack/klynt-ha-notify
+```
+
+## Renamed formulas
+
+The previous `cline-*` tap formulas were renamed and removed in this change.
+Homebrew does not migrate removed formula names automatically: uninstall the old
+formula and install its replacement.
+
+| Previous formula | Replacement |
+| --- | --- |
+| `cline-ai-local` | `klynt-legacy` |
+| `cline-ai-local-rules` | `klynt-ai-local-rules` |
+| `cline-ha-notify` | `klynt-ha-notify` |
+| `cline-searxng` | `klynt-searxng` |
+
+`klynt-ai-local-rules` also uses a new managed-rules state filename; rerun
+`klynt-ai-local-rules install --replace` once to adopt your existing rules after
+upgrading from the old formula.
 
 ## llama-swap
 

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/cline-ai-local-rules.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/klynt-ai-local-rules.py"
 spec = importlib.util.spec_from_file_location("rules", SCRIPT)
 rules = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rules)
@@ -30,11 +30,13 @@ class RuleInstallTests(unittest.TestCase):
         self.target = self.root / "profile with spaces" / "rules"
 
     def test_installs_all_seven_only_and_keeps_metadata_outside_rules(self):
+        self.assertEqual(rules.PACKAGE, "klynt-ai-local-rules")
         rules.install(self.bundle, self.target)
         self.assertEqual(sorted(p.name for p in self.target.iterdir()), sorted(rules.NAMES))
         self.assertTrue(all(p.is_symlink() for p in self.target.iterdir()))
         self.assertEqual(rules.status(self.bundle, self.target)["current"], 7)
         self.assertNotEqual(rules.state_path(self.target).parent, self.target)
+        self.assertIn("klynt-ai-local-rules", rules.state_path(self.target).name)
 
     def test_conflict_preflight_preserves_every_file_until_replace(self):
         self.target.mkdir(parents=True)

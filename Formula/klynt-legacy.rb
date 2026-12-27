@@ -1,7 +1,7 @@
-class ClineAiLocal < Formula
-  desc "Cline coding agent fork for local models"
-  homepage "https://github.com/anton-iermolenko/cline-ai-local"
-  url "https://github.com/anton-iermolenko/cline-ai-local/releases/download/fork/2026.12.28/cline-ai-local-2026.12.28-linux-amd64.tar.gz"
+class KlyntLegacy < Formula
+  desc "Legacy Klynt CLI preserving the old cline executable"
+  homepage "https://github.com/anton-iermolenko/klynt-ai-local"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.28/cline-ai-local-2026.12.28-linux-amd64.tar.gz"
   version "2026.12.28"
   sha256 "aaa675851fbc8643a54d837c501a27a213b42f69af9cc971674de42385ab14d3"
   license "Apache-2.0"

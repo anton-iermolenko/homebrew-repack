@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the seven opt-in Cline supplements without replacing unrelated rules."""
+"""Install the seven opt-in Klynt supplements without replacing unrelated rules."""
 import argparse
 import datetime
 import hashlib
@@ -11,7 +11,7 @@ import sys
 import tempfile
 import uuid
 
-PACKAGE = "cline-ai-local-rules"
+PACKAGE = "klynt-ai-local-rules"
 NAMES = (
     "01-scope-and-communication.md", "02-workspace-and-evidence.md",
     "03-tools-and-edits.md", "04-recovery-and-continuity.md",
@@ -181,7 +181,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, help="Packaged rules directory (set by the Homebrew launcher)")
     commands = parser.add_subparsers(dest="command", required=True)
-    create = commands.add_parser("bundle", help="Build a portable bundle from a Cline source checkout")
+    create = commands.add_parser("bundle", help="Build a portable bundle from a Klynt source checkout")
     create.add_argument("--source-root", type=Path, required=True)
     create.add_argument("--output", type=Path, required=True)
     create.add_argument("--version", required=True)
