@@ -43,13 +43,16 @@ coordinator cleanup. It works on macOS and Linux with either the CLI or VSIX;
 installing the CLI is not required. The default package pins the rules to
 `fork/2026.12.31`. This is a separate formula in the existing tap.
 
+All tap formulas run their bundled Python scripts with the host `python3`
+(3.9 or newer) instead of depending on a Homebrew Python formula.
+
 ```sh
 brew install anton-iermolenko/repack/klynt-ai-local-rules
 klynt-ai-local-rules install
 klynt-ai-local-rules status
 ```
 
-Activation creates seven managed links in `${CLINE_DIR:-$HOME/.cline}/rules`.
+Activation creates seven managed links in `${KLYNT_DIR:-$HOME/.klynt}/rules`.
 It does not install README files or inject package metadata as instructions.
 The goal cleanup rule applies only to goal teams. Other rule files are left alone.
 Installing the Homebrew package itself does not change a user's active rules.
@@ -131,7 +134,7 @@ packages as well as installer upgrade and preservation behavior.
 
 `klynt-searxng` installs the optional standalone SearXNG plugin and its
 `klynt-searxng` installer. It depends on the `klynt` formula and is built from
-the standalone `searxng/2026.12.31.1` GitHub release, separate from Klynt CLI
+the standalone `searxng/2027.1.1.1` GitHub release, separate from Klynt CLI
 assets.
 
 ```sh
@@ -143,12 +146,18 @@ klynt-searxng install-plugin
 SearXNG as the web-search provider. Configure a SearXNG `baseUrl` in the plugin
 config before searching; the installer prints the expected path.
 
+The installer writes under `~/.klynt` (`$KLYNT_DIR`) and reads the connection
+path from `KLYNT_SEARXNG_CONFIG`.
+
 ## Klynt Home Assistant notifications
 
 `klynt-ha-notify` installs the `klynt-ha-notify` wrapper from the upstream
-`anton-iermolenko/klynt-ha-notify` v0.2.0 release (renamed from
+`anton-iermolenko/klynt-ha-notify` v0.3.0 release (renamed from
 `anton-iermolenko/cline-ha-notify`; old GitHub URLs redirect). It sends agent
 notifications to a Home Assistant webhook.
+
+It installs hooks under `~/.klynt/hooks` (`$KLYNT_DIR/hooks`) and reads
+`KLYNT_HA_WEBHOOK_FILE` / `KLYNT_HA_NOTIFY_SETTINGS_FILE` for overrides.
 
 ```sh
 brew install anton-iermolenko/repack/klynt-ha-notify

@@ -6,18 +6,16 @@ class KlyntAiLocalRules < Formula
   license "Apache-2.0"
   head "https://github.com/anton-iermolenko/klynt-ai-local.git", branch: "local-main"
 
-  depends_on "python@3.14"
-
   def install
     (libexec/"klynt-ai-local-rules.py").write (tap.path/"scripts/klynt-ai-local-rules.py").read
     source_revision = "fork/#{version}"
     source_revision = Utils.safe_popen_read("git", "rev-parse", "HEAD").strip if build.head?
-    system formula_opt_bin("python@3.14")/"python3.14", libexec/"klynt-ai-local-rules.py",
+    system "python3", libexec/"klynt-ai-local-rules.py",
            "bundle", "--source-root", buildpath, "--output", pkgshare/"rules",
            "--version", version.to_s, "--revision", source_revision
     (bin/"klynt-ai-local-rules").write <<~SH
       #!/bin/sh
-      exec "#{formula_opt_bin("python@3.14")}/python3.14" "#{opt_libexec}/klynt-ai-local-rules.py" --bundle "#{opt_pkgshare}/rules" "$@"
+      exec python3 "#{opt_libexec}/klynt-ai-local-rules.py" --bundle "#{opt_pkgshare}/rules" "$@"
     SH
     (bin/"klynt-ai-local-rules").chmod 0755
   end
@@ -31,7 +29,7 @@ class KlyntAiLocalRules < Formula
         klynt-ai-local-rules install --replace
 
       Managed links follow Homebrew upgrades. Other Klynt environments can use
-      --target /path/to/.cline/rules; use --copy if the Homebrew prefix is unavailable there.
+      --target /path/to/.klynt/rules; use --copy if the Homebrew prefix is unavailable there.
       Reload Klynt after updating rules. Unrelated rules are preserved.
     EOS
   end

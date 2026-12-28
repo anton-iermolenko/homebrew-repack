@@ -186,7 +186,7 @@ def main(argv=None):
     create.add_argument("--output", type=Path, required=True)
     create.add_argument("--version", required=True)
     create.add_argument("--revision", required=True)
-    default_target = Path(os.environ.get("CLINE_DIR") or Path.home() / ".cline") / "rules"
+    default_target = Path(os.environ.get("KLYNT_DIR") or Path.home() / ".klynt") / "rules"
     for command in ("install", "status", "uninstall"):
         sub = commands.add_parser(command)
         sub.add_argument("--target", type=Path, default=default_target)

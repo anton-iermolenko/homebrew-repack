@@ -124,8 +124,8 @@ class RuleInstallTests(unittest.TestCase):
         self.assertEqual((Path(result["backups"]) / rules.NAMES[0]).read_text(), outside.read_text())
 
     def test_command_uses_the_selected_cline_home(self):
-        home = self.root / "second-cline-profile"
-        with patch.dict(os.environ, {"CLINE_DIR": str(home)}), contextlib.redirect_stdout(io.StringIO()):
+        home = self.root / "second-klynt-profile"
+        with patch.dict(os.environ, {"KLYNT_DIR": str(home)}), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(rules.main(["--bundle", str(self.bundle), "install", "--copy"]), 0)
         self.assertEqual(len(list((home / "rules").glob("*.md"))), 7)
         self.assertFalse(self.target.exists())
