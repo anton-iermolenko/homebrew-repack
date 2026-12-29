@@ -134,7 +134,7 @@ packages as well as installer upgrade and preservation behavior.
 
 `klynt-searxng` installs the optional standalone SearXNG plugin and its
 `klynt-searxng` installer. It depends on the `klynt` formula and is built from
-the standalone `searxng/2027.1.1.1` GitHub release, separate from Klynt CLI
+the standalone `searxng/2026.12.32.1` GitHub release, separate from Klynt CLI
 assets.
 
 ```sh
