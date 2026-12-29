@@ -1,8 +1,8 @@
 class KlyntAiLocalRules < Formula
   desc "Portable operating rules for Klynt, including goal team cleanup"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/2026.12.31.tar.gz"
-  sha256 "476e138223c0ce8c38c7bb8b83857f1a6c6173db348525a18a1caceb4bdbe3e6"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/2026.12.32.tar.gz"
+  sha256 "2182410cbfe87233354269f8de33b44e813fa7bbc1c61a36e4fffba79fffa792"
   license "Apache-2.0"
   head "https://github.com/anton-iermolenko/klynt-ai-local.git", branch: "local-main"
 

@@ -1,8 +1,8 @@
 class KlyntSearxng < Formula
   desc "SearXNG search provider for the Klynt CLI"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/searxng/2027.1.1.1/klynt-searxng-2027.1.1.1.tar.gz"
-  sha256 "c223c2c95abc13034f851f2690676dd3603f7cde378e6092cedbe2280b7891b3"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/searxng/2026.12.32.1/klynt-searxng-2026.12.32.1.tar.gz"
+  sha256 "629d5375623950252e78fc82bea9fffbe399dcfd308fc931588b60b86a35b41e"
   license "Apache-2.0"
 
   depends_on "anton-iermolenko/repack/klynt"
