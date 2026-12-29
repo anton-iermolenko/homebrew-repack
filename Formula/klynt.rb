@@ -1,9 +1,13 @@
 class Klynt < Formula
   desc "Local-first coding agent for the CLI and VS Code"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  license "Apache-2.0"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-linux-amd64.tar.gz"
   version "2026.12.33"
+  sha256 "e56862c30e96a3989c5edf597bc4295cc67a26421e474cc32af87ceb4e5d25ca"
+  license "Apache-2.0"
 
+  # The top-level archive is the Linux amd64 build; Apple Silicon Macs
+  # override url/sha256 with the darwin-arm64 archive from the same release.
   on_macos do
     on_arm do
       url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-darwin-arm64.tar.gz"
@@ -15,8 +19,6 @@ class Klynt < Formula
   end
 
   on_linux do
-    url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-linux-amd64.tar.gz"
-    sha256 "e56862c30e96a3989c5edf597bc4295cc67a26421e474cc32af87ceb4e5d25ca"
     depends_on arch: :x86_64
   end
 
