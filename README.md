@@ -9,8 +9,8 @@ brew install anton-iermolenko/repack/klynt
 klynt --version
 ```
 
-The formula installs the prebuilt Linux amd64 `klynt` CLI from the Klynt
-GitHub Releases. It verifies the archive with SHA-256 and leaves CLI upgrades to
+The formula installs the prebuilt `klynt` CLI from the Klynt
+GitHub Releases: Linux amd64 and macOS Apple Silicon (arm64). It verifies the archive with SHA-256 and leaves CLI upgrades to
 Homebrew. The `klynt-legacy` formula preserves the 2026.12.28 hotfix line for
 users who still need the `cline` executable; the canonical CLI is `klynt`. The matching VSIX
 is an independent download from the same release.
@@ -21,9 +21,10 @@ brew update
 brew upgrade anton-iermolenko/repack/klynt
 ```
 
-For a new CLI release, verify the Linux archive against the published
-`SHA256SUMS` and update the formula's version, asset URL and SHA-256. Tap CI
-installs and tests the released archive on Linux.
+For a new CLI release, verify the archives against the published
+`SHA256SUMS` and update the formula's version, asset URLs and SHA-256 values
+in both platform blocks. Tap CI installs and tests the released archives on
+Linux; the macOS advisory workflow tests them when a runner is available.
 
 ## Klynt legacy CLI
 

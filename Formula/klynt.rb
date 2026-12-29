@@ -1,13 +1,24 @@
 class Klynt < Formula
   desc "Local-first coding agent for the CLI and VS Code"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-linux-amd64.tar.gz"
-  version "2026.12.33"
-  sha256 "e56862c30e96a3989c5edf597bc4295cc67a26421e474cc32af87ceb4e5d25ca"
   license "Apache-2.0"
+  version "2026.12.33"
 
-  depends_on arch: :x86_64
-  depends_on :linux
+  on_macos do
+    on_arm do
+      url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-darwin-arm64.tar.gz"
+      sha256 "c2c9d7a2c43bb382d3cee06371981e68dc9c08ea467e49aab5d9c95a32048740"
+    end
+    on_intel do
+      odie "Klynt does not publish a macOS Intel build. Install on Apple Silicon or use Linux."
+    end
+  end
+
+  on_linux do
+    url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.33/klynt-ai-local-2026.12.33-linux-amd64.tar.gz"
+    sha256 "e56862c30e96a3989c5edf597bc4295cc67a26421e474cc32af87ceb4e5d25ca"
+    depends_on arch: :x86_64
+  end
 
   def install
     libexec.install "bin/klynt"
