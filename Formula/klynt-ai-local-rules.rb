@@ -39,7 +39,7 @@ class KlyntAiLocalRules < Formula
     assert_equal 7, (testpath/"rules").glob("*.md").length
     output = shell_output("#{bin}/klynt-ai-local-rules status --target '#{testpath}/rules'")
     assert_match '"current": 7', output
-    assert_equal 1, (testpath/"rules/07-goal-resource-cleanup.md").read.lines.grep(/^#+ /).length
+    assert_equal 1, (testpath/"rules/07-goal-team-basics.md").read.lines.grep(/^#+ /).length
     system bin/"klynt-ai-local-rules", "uninstall", "--target", testpath/"rules"
     assert_empty (testpath/"rules").glob("*.md")
   end

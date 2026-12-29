@@ -21,7 +21,7 @@ class RuleInstallTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.source = self.root / "source"
         for name in rules.NAMES:
-            directory = self.source / "bootstrap" / ("examples" if name.startswith("07-") else "rules")
+            directory = self.source / "bootstrap" / ("goal-team-example/rules" if name.startswith("07-") else "rules")
             directory.mkdir(parents=True, exist_ok=True)
             (directory / name).write_text("# Rule\n\n" + name + "\n", encoding="utf-8")
         (self.source / "bootstrap/rules/README.md").write_text("Never activate this README")

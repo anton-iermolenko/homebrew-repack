@@ -16,7 +16,7 @@ NAMES = (
     "01-scope-and-communication.md", "02-workspace-and-evidence.md",
     "03-tools-and-edits.md", "04-recovery-and-continuity.md",
     "05-validation-and-delivery.md", "06-documentation-and-backups.md",
-    "07-goal-resource-cleanup.md",
+    "07-goal-team-basics.md",
 )
 
 
@@ -38,7 +38,7 @@ def atomic_json(path, value):
 
 def bundle(source, output, version, revision):
     source, output = Path(source), Path(output)
-    files = {name: source / "bootstrap" / ("examples" if name.startswith("07-") else "rules") / name for name in NAMES}
+    files = {name: source / "bootstrap" / ("goal-team-example/rules" if name.startswith("07-") else "rules") / name for name in NAMES}
     for path in files.values():
         if not path.is_file():
             raise ValueError(f"Missing source rule: {path.name}")
