@@ -168,8 +168,9 @@ brew install anton-iermolenko/repack/klynt-ha-notify
 The `Homebrew package` workflow runs the required Linux (`ubuntu-24.04`)
 formula installs and tests. macOS is advisory and best-effort: the separate
 `Homebrew package (macOS advisory)` workflow runs its tests when a `macos-15`
-runner is available, and a watchdog cancels the advisory run if the macOS job is
-still queued without a runner after 15 minutes. A macOS failure or cancellation
+runner is available. The advisory job is never cancelled while queued; it
+waits for a runner for as long as the queue takes, because hosted macOS
+allocation depends on the Actions budget. A macOS failure or cancellation
 does not gate the Linux workflow.
 
 ## Renamed formulas

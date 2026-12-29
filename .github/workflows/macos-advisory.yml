@@ -1,8 +1,9 @@
 name: Homebrew package (macOS advisory)
 
 # macOS is best-effort and never gates the Linux "Homebrew package" workflow.
-# A queued macOS job that receives no runner within 15 minutes is cancelled by
-# the watchdog job, mirroring the hosted macOS queue limit used by klynt-ai-local.
+# The advisory job is never cancelled while queued: it waits for a runner for
+# as long as the queue takes, because hosted macOS allocation depends on the
+# Actions budget rather than a fixed queue limit.
 on:
   push:
     branches: [main]
@@ -16,7 +17,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -58,52 +58,3 @@ jobs:
         run: |
           brew install anton-iermolenko/repack/klynt-ha-notify
           brew test anton-iermolenko/repack/klynt-ha-notify
-
-  watchdog:
-    name: macOS queue watchdog
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Cancel advisory run if macOS stays queued for 15 minutes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.run_id }}
-          REPO: ${{ github.repository }}
-          JOB_NAME: macOS install and tests (advisory)
-        run: |
-          set -euo pipefail
-          deadline=""
-          while true; do
-            job=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
-              | jq -r --arg name "$JOB_NAME" '[.jobs[] | select(.name == $name)] | first | [(.status // ""), (.conclusion // ""), (.created_at // "")] | join("|")' || true)
-            IFS='|' read -r status conclusion created <<< "$job"
-            echo "macOS advisory job status=${status:-unknown} conclusion=${conclusion:-none} created=${created:-unknown}"
-            if [ -n "$status" ] && [ "$status" != "queued" ] && [ "$status" != "waiting" ] && [ "$status" != "pending" ]; then
-              echo "macOS advisory job is no longer queued; watchdog exiting."
-              exit 0
-            fi
-            if [ -n "$created" ]; then
-              now_epoch=$(date -u +%s)
-              if [ -z "$deadline" ]; then
-                deadline=$(( $(date -u -d "$created" +%s) + 15 * 60 ))
-                if [ "$deadline" -le "$now_epoch" ]; then
-                  deadline=$((now_epoch + 1))
-                fi
-              fi
-              if [ "$now_epoch" -ge "$deadline" ]; then
-                echo "macOS advisory job still queued after 15 minutes; cancelling advisory run $RUN_ID."
-                if ! gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/cancel" >/dev/null; then
-                  echo "::warning::Cancel request failed; GitHub's hosted macOS 15-minute queue timeout will clear the job."
-                fi
-                exit 0
-              fi
-              remaining=$((deadline - now_epoch))
-              if [ "$remaining" -gt 20 ]; then
-                sleep 20
-              elif [ "$remaining" -gt 0 ]; then
-                sleep "$remaining"
-              fi
-            else
-              sleep 20
-            fi
-          done
