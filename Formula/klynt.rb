@@ -1,19 +1,17 @@
 class Klynt < Formula
   desc "Local-first coding agent for the CLI and VS Code"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.36/klynt-ai-local-2026.12.36-linux-amd64.tar.gz"
-  version "2026.12.36"
-  sha256 "d5eaf9af74b263cd8bf7e711917a132fa7690bbee7e9a12273394b1e7922c834"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.37/klynt-ai-local-2026.12.37-linux-amd64.tar.gz"
+  version "2026.12.37"
+  sha256 "d87b2ed92f0bc9b3bdc38a2c7e2a17360ca11b7ddc685de6a4cbe8f72df4b73d"
   license "Apache-2.0"
 
   # The top-level archive is the Linux amd64 build; Apple Silicon Macs
   # override url/sha256 with the darwin-arm64 archive from the same release.
-  # 2026.12.36 has no darwin archive yet (the advisory macOS build has not
-  # published one); the Apple Silicon path fails explicitly until the asset
-  # is published and the url/sha256 override is restored here.
   on_macos do
     on_arm do
-      odie "Klynt 2026.12.36 has no macOS build yet. Use Linux, or wait for the next release."
+      url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.37/klynt-ai-local-2026.12.37-darwin-arm64.tar.gz"
+      sha256 "64174502a5431c751dd2f15063dfc23733324f90498fd4eabab2c7cb8ae6e36b"
     end
     on_intel do
       odie "Klynt does not publish a macOS Intel build. Install on Apple Silicon or use Linux."
