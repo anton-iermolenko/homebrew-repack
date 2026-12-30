@@ -1,18 +1,21 @@
 class KlyntAiLocalRules < Formula
   desc "Portable operating rules for Klynt, including goal team cleanup"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/archive/refs/tags/fork/2026.12.33.tar.gz"
-  sha256 "93ae977b636b29a66a4ec8c60bbb5744f7cfdb5ffc9960a7cfde5c3f66e5031e"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/rules/2026.12.37.1/klynt-ai-local-rules-2026.12.37.1.tar.gz"
+  sha256 "26cdc502dd38c5fbde1e11187bb4cb5dc5f3f6bd5570001c46c48bab9fb59c6a"
   license "Apache-2.0"
   head "https://github.com/anton-iermolenko/klynt-ai-local.git", branch: "local-main"
 
   def install
     (libexec/"klynt-ai-local-rules.py").write (tap.path/"scripts/klynt-ai-local-rules.py").read
-    source_revision = "fork/#{version}"
+    source_revision = "rules/#{version}"
     source_revision = Utils.safe_popen_read("git", "rev-parse", "HEAD").strip if build.head?
     system "python3", libexec/"klynt-ai-local-rules.py",
            "bundle", "--source-root", buildpath, "--output", pkgshare/"rules",
            "--version", version.to_s, "--revision", source_revision
+    # Stable assets carry the release provenance; HEAD builds do not.
+    provenance = buildpath/"source-provenance.json"
+    pkgshare.install provenance if provenance.exist?
     (bin/"klynt-ai-local-rules").write <<~SH
       #!/bin/sh
       exec python3 "#{opt_libexec}/klynt-ai-local-rules.py" --bundle "#{opt_pkgshare}/rules" "$@"

@@ -41,8 +41,8 @@ It keeps the `cline` executable and conflicts with the stock `cline` formula.
 
 `klynt-ai-local-rules` packages all seven supplements, including goal worker and
 coordinator cleanup. It works on macOS and Linux with either the CLI or VSIX;
-installing the CLI is not required. The default package pins the rules to
-`fork/2026.12.31`. This is a separate formula in the existing tap.
+installing the CLI is not required. The default package pins the rules to the
+immutable `rules/2026.12.37.1` release archive. This is a separate formula in the existing tap.
 
 All tap formulas run their bundled Python scripts with the host `python3`
 (3.9 or newer) instead of depending on a Homebrew Python formula.
@@ -126,9 +126,11 @@ brew uninstall klynt-ai-local-rules
 ```
 
 Uninstall preserves unrelated and locally modified rules and reports retained
-customizations. For a new tagged source release, maintainers update the stable
-formula with `python3 scripts/update-klynt-rules.py YEAR.MONTH.RELEASE`, review
-its URL/checksum (the version is parsed from the URL), then commit it. Linux/macOS CI tests stable and HEAD
+customizations. For a new rules release, maintainers update the stable formula
+with `python3 scripts/update-klynt-rules.py YEAR.MONTH.RELEASE.REVISION`, review
+its URL/checksum (the version is parsed from the URL), then commit it; the fork's
+release workflow publishes the matching `rules/<version>` GitHub release.
+Linux/macOS CI tests stable and HEAD
 packages as well as installer upgrade and preservation behavior.
 
 ## Klynt SearXNG plugin
