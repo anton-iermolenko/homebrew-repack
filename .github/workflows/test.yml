@@ -53,3 +53,7 @@ jobs:
         run: |
           brew install anton-iermolenko/repack/klynt-searxng
           brew test anton-iermolenko/repack/klynt-searxng
+      - name: Install and test the released Klynt DeepSeek tokenizer plugin
+        run: |
+          brew install anton-iermolenko/repack/klynt-deepseek-tokenizer
+          brew test anton-iermolenko/repack/klynt-deepseek-tokenizer

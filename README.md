@@ -150,6 +150,27 @@ config before searching; the installer prints the expected path.
 The installer writes under `~/.klynt` (`$KLYNT_DIR`) and reads the connection
 path from `KLYNT_SEARXNG_CONFIG`.
 
+## Klynt DeepSeek tokenizer plugin
+
+`klynt-deepseek-tokenizer` installs the optional DeepSeek v4.1 token counting
+plugin together with the complete tokenizer dictionary. It depends on the
+`klynt` formula and is built from the standalone
+`deepseek-tokenizer/2026.12.36.1` GitHub release, separate from Klynt CLI
+assets.
+
+```sh
+brew install anton-iermolenko/repack/klynt-deepseek-tokenizer
+klynt-deepseek-tokenizer install-plugin
+```
+
+`install-plugin` copies the dictionary to
+`~/.klynt/data/tokenizers/deepseek-v41/tokenizer.json` (`$KLYNT_DIR`) and
+registers the plugin, after which **DeepSeek v4.1 Tokenizer** is selectable in
+the token counting plugin selector of a DeepSeek model's local inference
+settings. `DEEPSEEK_V41_TOKENIZER_PATH` overrides where the plugin reads the
+dictionary from. The plugin is not bundled with Klynt; it is distributed on
+its own so the real dictionary ships with it.
+
 ## Klynt Home Assistant notifications
 
 `klynt-ha-notify` installs the `klynt-ha-notify` wrapper from the upstream
