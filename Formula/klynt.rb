@@ -1,17 +1,17 @@
 class Klynt < Formula
   desc "Local-first coding agent for the CLI and VS Code"
   homepage "https://github.com/anton-iermolenko/klynt-ai-local"
-  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.45/klynt-ai-local-2026.12.45-linux-amd64.tar.gz"
-  version "2026.12.45"
-  sha256 "bba1d9534ec9c8d2820106371533873c1375ea88a5ce2cff37ae6df7293276e7"
+  url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2027.1.1/klynt-ai-local-2027.1.1-linux-amd64.tar.gz"
+  version "2027.1.1"
+  sha256 "2e4a360e99b4b808f366934f29fa7fc2fbc0d8c41bb0ee483c9dd227e03ebae6"
   license "Apache-2.0"
 
   # The top-level archive is the Linux amd64 build; Apple Silicon Macs
   # override url/sha256 with the darwin-arm64 archive from the same release.
   on_macos do
     on_arm do
-      url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2026.12.45/klynt-ai-local-2026.12.45-darwin-arm64.tar.gz"
-      sha256 "b92b9e1d0f88fcbacbf1ecd2f6475d737c8b9b22c5e5409c2db29b31e4507f0f"
+      url "https://github.com/anton-iermolenko/klynt-ai-local/releases/download/fork/2027.1.1/klynt-ai-local-2027.1.1-darwin-arm64.tar.gz"
+      sha256 "72c269e294b667c09af236e11628d8d9f2b03c5604f2b771a54d6d9a18da6d3a"
     end
     on_intel do
       odie "Klynt does not publish a macOS Intel build. Install on Apple Silicon or use Linux."
