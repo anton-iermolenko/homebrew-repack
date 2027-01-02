@@ -23,15 +23,13 @@ class Klynt < Formula
   end
 
   def install
-    libexec.install "bin/klynt"
-    (bin/"klynt").write_env_script libexec/"klynt", KLYNT_NO_AUTO_UPDATE: "1"
+    bin.install "bin/klynt"
     pkgshare.install "source-provenance.json", "THIRD_PARTY_NOTICES.txt"
   end
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/klynt --version").strip
     assert_match "Usage: klynt", shell_output("#{bin}/klynt --help")
-    assert_match "KLYNT_NO_AUTO_UPDATE", (bin/"klynt").read
     assert_match "THIRD-PARTY SOFTWARE NOTICES AND INFORMATION", (pkgshare/"THIRD_PARTY_NOTICES.txt").read
   end
 end
